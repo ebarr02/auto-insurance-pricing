@@ -1,0 +1,406 @@
+{
+  "data_audit": {
+    "policies": 678013,
+    "reported_claims": 36056,
+    "source_positive_rows": 26639,
+    "matched_positive_rows": 26444,
+    "unmatched_positive_rows": 195,
+    "unmatched_positive_amount": 788714.1799999997,
+    "policies_with_reported_claims_and_no_positive_rows": 9116,
+    "policies_with_count_difference": 9125
+  },
+  "split": {
+    "train_policies": 542410,
+    "test_policies": 135603
+  },
+  "selected_frequency": "Driver age + bonus-malus bands",
+  "frequency_cv": [
+    {
+      "model": "Linear reference",
+      "mean_deviance": 0.24349222806664295,
+      "fold_std": 0.002578502280095841,
+      "fold_deviance": [
+        0.24500420376903415,
+        0.24537255587823734,
+        0.2425437027847535,
+        0.239364545892242,
+        0.24517613200894792
+      ]
+    },
+    {
+      "model": "Categorical vehicle power",
+      "mean_deviance": 0.2435045657569642,
+      "fold_std": 0.0026021250002862283,
+      "fold_deviance": [
+        0.2449864805549531,
+        0.2454251878752603,
+        0.24254130964678575,
+        0.23934413893533546,
+        0.24522571177248637
+      ]
+    },
+    {
+      "model": "Driver age bands",
+      "mean_deviance": 0.24295196239873357,
+      "fold_std": 0.0024491472246516077,
+      "fold_deviance": [
+        0.24433193610195053,
+        0.24472020904115577,
+        0.2420270493160968,
+        0.23904430688071876,
+        0.2446363106537458
+      ]
+    },
+    {
+      "model": "Driver age bands + categorical power",
+      "mean_deviance": 0.24296343458733705,
+      "fold_std": 0.002471231069405483,
+      "fold_deviance": [
+        0.24431279450480417,
+        0.24477135849739753,
+        0.24202325144843584,
+        0.2390267347706907,
+        0.24468303371535702
+      ]
+    },
+    {
+      "model": "Driver age + bonus-malus bands",
+      "mean_deviance": 0.2426093496226152,
+      "fold_std": 0.0024074225668152117,
+      "fold_deviance": [
+        0.24382177949434616,
+        0.24451100350017219,
+        0.2420142097756924,
+        0.23865082882341923,
+        0.24404892651944604
+      ]
+    }
+  ],
+  "frequency_diagnostics": {
+    "converged": true,
+    "iterations": 7,
+    "parameters": 50,
+    "pearson_chi2_per_df": 1.799293881941386,
+    "residual_deviance_per_df": 0.24240365523383037,
+    "observed_zero_share": 0.9631312107077672,
+    "poisson_expected_zero_share": 0.9623363046780252
+  },
+  "frequency_test": {
+    "poisson_deviance": 0.2401107394099314,
+    "flat_poisson_deviance": 0.2513936464825722,
+    "actual_count": 5246,
+    "predicted_count": 5304.328015080975,
+    "actual_to_predicted": 0.9890036937920996
+  },
+  "tail_model": {
+    "threshold": 16947.261099999938,
+    "probability": 0.010000943485234457,
+    "mean": 92874.51646226416
+  },
+  "large_losses": {
+    "Training": {
+      "claims": 21198,
+      "large_claims": 212,
+      "claim_share": 0.010000943485234457,
+      "loss_share": 0.39624119888563963,
+      "mean_large_loss": 92874.51646226416,
+      "largest_loss": 4075400.56
+    },
+    "Held-out": {
+      "claims": 5246,
+      "large_claims": 49,
+      "claim_share": 0.009340449866565003,
+      "loss_share": 0.295284323729388,
+      "mean_large_loss": 61580.53102040816,
+      "largest_loss": 287423.0
+    }
+  },
+  "severity_test": {
+    "test_claims": 5246,
+    "actual_mean": 1947.9187228364467,
+    "attritional_gamma_deviance": 0.8618081744211811,
+    "attritional_actual_mean": 1385.6716567250337,
+    "attritional_predicted_mean": 1426.2721744095754,
+    "two_layer": {
+      "gamma_deviance": 1.504419060749375,
+      "predicted_mean": 2341.229843120386,
+      "actual_to_predicted": 0.8320066176160924
+    },
+    "all_gamma": {
+      "gamma_deviance": 1.5378051785609659,
+      "predicted_mean": 2266.927521922293,
+      "actual_to_predicted": 0.859277018783849
+    }
+  },
+  "portfolio_test": {
+    "policies": 135603,
+    "exposure": 71639.24719140655,
+    "actual_loss": 10218781.620000001,
+    "actual_per_exposure": 142.64222504596322,
+    "flat": {
+      "predicted_loss": 12415508.82930547,
+      "predicted_per_exposure": 173.30596448247945,
+      "actual_to_predicted": 0.8230658735371094,
+      "tweedie_deviance": {
+        "1.5": 80.14938243278571,
+        "1.9": 34.364184316863124
+      }
+    },
+    "two_layer": {
+      "predicted_loss": 12429665.135129243,
+      "predicted_per_exposure": 173.50356993450146,
+      "actual_to_predicted": 0.8221284732055452,
+      "tweedie_deviance": {
+        "1.5": 75.94164460591573,
+        "1.9": 33.791155197222146
+      }
+    },
+    "all_gamma": {
+      "predicted_loss": 12131172.23499329,
+      "predicted_per_exposure": 169.33695858892943,
+      "actual_to_predicted": 0.8423573107406016,
+      "tweedie_deviance": {
+        "1.5": 76.47300697262567,
+        "1.9": 33.85815037295788
+      }
+    }
+  },
+  "calibration": {
+    "frequency": [
+      {
+        "decile": 1,
+        "PositiveClaimCount": 0.029689801148601595,
+        "predicted_claims": 0.03408111912782158,
+        "exposure": 8117.265548319485,
+        "policies": 13561
+      },
+      {
+        "decile": 2,
+        "PositiveClaimCount": 0.03955829639212992,
+        "predicted_claims": 0.04248018128300998,
+        "exposure": 8013.489682610973,
+        "policies": 13561
+      },
+      {
+        "decile": 3,
+        "PositiveClaimCount": 0.05126520217078001,
+        "predicted_claims": 0.048168460444689566,
+        "exposure": 7939.1084549741745,
+        "policies": 13559
+      },
+      {
+        "decile": 4,
+        "PositiveClaimCount": 0.04981407859971738,
+        "predicted_claims": 0.05346720990809969,
+        "exposure": 7869.2612815330485,
+        "policies": 13563
+      },
+      {
+        "decile": 5,
+        "PositiveClaimCount": 0.061181392680555495,
+        "predicted_claims": 0.05958181453919422,
+        "exposure": 7633.0397125533345,
+        "policies": 13559
+      },
+      {
+        "decile": 6,
+        "PositiveClaimCount": 0.07023188388224946,
+        "predicted_claims": 0.06756638591861469,
+        "exposure": 7290.136213039898,
+        "policies": 13559
+      },
+      {
+        "decile": 7,
+        "PositiveClaimCount": 0.08014652412506336,
+        "predicted_claims": 0.07889089546820612,
+        "exposure": 6637.842449285126,
+        "policies": 13560
+      },
+      {
+        "decile": 8,
+        "PositiveClaimCount": 0.09340945408694117,
+        "predicted_claims": 0.09517823129166726,
+        "exposure": 6209.221600419193,
+        "policies": 13560
+      },
+      {
+        "decile": 9,
+        "PositiveClaimCount": 0.1189061596377968,
+        "predicted_claims": 0.11750334739242878,
+        "exposure": 6072.015126880755,
+        "policies": 13561
+      },
+      {
+        "decile": 10,
+        "PositiveClaimCount": 0.18368460356456548,
+        "predicted_claims": 0.18925271717052417,
+        "exposure": 5857.867121790553,
+        "policies": 13560
+      }
+    ],
+    "severity": [
+      {
+        "decile": 1,
+        "attritional_severity": 1186.313709478992,
+        "two_layer_severity": 2103.2822434723153,
+        "all_gamma_severity": 1806.0675784995706,
+        "ClaimAmount": 1809.8811809523809,
+        "claims": 525
+      },
+      {
+        "decile": 2,
+        "attritional_severity": 1270.646339639184,
+        "two_layer_severity": 2186.7714677643135,
+        "all_gamma_severity": 1979.6456199899803,
+        "ClaimAmount": 1855.5394285714285,
+        "claims": 525
+      },
+      {
+        "decile": 3,
+        "attritional_severity": 1313.1350284308446,
+        "two_layer_severity": 2228.835229580607,
+        "all_gamma_severity": 2159.4154066512706,
+        "ClaimAmount": 2104.5891221374045,
+        "claims": 524
+      },
+      {
+        "decile": 4,
+        "attritional_severity": 1348.8814375496895,
+        "two_layer_severity": 2264.224140882054,
+        "all_gamma_severity": 2234.0472987395456,
+        "ClaimAmount": 2020.2621904761907,
+        "claims": 525
+      },
+      {
+        "decile": 5,
+        "attritional_severity": 1379.4908173124768,
+        "two_layer_severity": 2294.527397967716,
+        "all_gamma_severity": 2230.694099767353,
+        "ClaimAmount": 1653.4949427480915,
+        "claims": 524
+      },
+      {
+        "decile": 6,
+        "attritional_severity": 1417.3628059457442,
+        "two_layer_severity": 2332.0206309829887,
+        "all_gamma_severity": 2289.712519627858,
+        "ClaimAmount": 2278.835695238095,
+        "claims": 525
+      },
+      {
+        "decile": 7,
+        "attritional_severity": 1464.1186692689485,
+        "two_layer_severity": 2378.3088915594944,
+        "all_gamma_severity": 2424.2977046848246,
+        "ClaimAmount": 1908.0045142857143,
+        "claims": 525
+      },
+      {
+        "decile": 8,
+        "attritional_severity": 1515.9388211506637,
+        "two_layer_severity": 2429.610793030844,
+        "all_gamma_severity": 2393.050030719967,
+        "ClaimAmount": 1542.3269333333333,
+        "claims": 525
+      },
+      {
+        "decile": 9,
+        "attritional_severity": 1596.8222134806772,
+        "two_layer_severity": 2509.685275125271,
+        "all_gamma_severity": 2460.0097744848945,
+        "ClaimAmount": 1622.8146271510518,
+        "claims": 523
+      },
+      {
+        "decile": 10,
+        "attritional_severity": 1774.2827651038092,
+        "two_layer_severity": 2685.3710538007617,
+        "all_gamma_severity": 2692.796936472335,
+        "ClaimAmount": 2681.9377142857143,
+        "claims": 525
+      }
+    ],
+    "premium": [
+      {
+        "decile": 1,
+        "ObservedLoss": 32.7327060029826,
+        "two_layer_expected_loss": 75.33362771270765,
+        "all_gamma_expected_loss": 74.95792170385563,
+        "exposure": 8576.016293135714,
+        "policies": 13561
+      },
+      {
+        "decile": 2,
+        "ObservedLoss": 61.57441935959123,
+        "two_layer_expected_loss": 96.48062409595356,
+        "all_gamma_expected_loss": 89.41603049970104,
+        "exposure": 8249.623062354967,
+        "policies": 13560
+      },
+      {
+        "decile": 3,
+        "ObservedLoss": 94.39592499001374,
+        "two_layer_expected_loss": 110.54430660366475,
+        "all_gamma_expected_loss": 99.22290784856382,
+        "exposure": 7951.815929336028,
+        "policies": 13560
+      },
+      {
+        "decile": 4,
+        "ObservedLoss": 97.3863553737617,
+        "two_layer_expected_loss": 124.05054124314823,
+        "all_gamma_expected_loss": 110.0238273650048,
+        "exposure": 7777.64130398982,
+        "policies": 13560
+      },
+      {
+        "decile": 5,
+        "ObservedLoss": 117.17702285999938,
+        "two_layer_expected_loss": 139.1575586411509,
+        "all_gamma_expected_loss": 122.74570786508379,
+        "exposure": 7483.921408788083,
+        "policies": 13561
+      },
+      {
+        "decile": 6,
+        "ObservedLoss": 184.31753820008012,
+        "two_layer_expected_loss": 158.72073902125007,
+        "all_gamma_expected_loss": 142.25612003788197,
+        "exposure": 7087.9091743393965,
+        "policies": 13560
+      },
+      {
+        "decile": 7,
+        "ObservedLoss": 116.9447649394029,
+        "two_layer_expected_loss": 185.95383984821626,
+        "all_gamma_expected_loss": 176.17950841087656,
+        "exposure": 6630.0544569204285,
+        "policies": 13560
+      },
+      {
+        "decile": 8,
+        "ObservedLoss": 207.35815884473007,
+        "two_layer_expected_loss": 225.0473933221015,
+        "all_gamma_expected_loss": 221.89817664889804,
+        "exposure": 6167.769752226963,
+        "policies": 13560
+      },
+      {
+        "decile": 9,
+        "ObservedLoss": 251.2095905875026,
+        "two_layer_expected_loss": 280.56384103145194,
+        "all_gamma_expected_loss": 279.95058985686273,
+        "exposure": 5986.732220226065,
+        "policies": 13560
+      },
+      {
+        "decile": 10,
+        "ObservedLoss": 380.68310007991954,
+        "two_layer_expected_loss": 467.3373315257015,
+        "all_gamma_expected_loss": 517.8900311165346,
+        "exposure": 5727.763590089078,
+        "policies": 13561
+      }
+    ]
+  }
+}

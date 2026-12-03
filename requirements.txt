@@ -1,0 +1,7 @@
+numpy
+pandas
+scikit-learn
+statsmodels
+threadpoolctl
+altair>=5.5,<7
+vl-convert-python
